@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neha Joshi — WordPress & Shopify Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0F0D0B;
+  --surface:#181410;
+  --surface2:#211C16;
+  --border:rgba(196,98,45,0.12);
+  --border-hover:rgba(196,98,45,0.3);
+  --text:#F7F2EC;
+  --muted:#9A8F84;
+  --accent:#C4622D;
+  --accent-light:#E8956B;
+  --accent-glow:rgba(196,98,45,0.18);
+  --cream:#F7F2EC;
+  --green:#7EC88A;
+  --heading:'Syne',sans-serif;
+  --body:'Inter',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+
+/* subtle grain */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.5}
+
+/* warm radial glow behind hero */
+body::after{content:'';position:fixed;top:-20%;right:-15%;width:700px;height:700px;background:radial-gradient(circle,rgba(196,98,45,0.07) 0%,transparent 65%);pointer-events:none;z-index:0}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 3rem;background:rgba(15,13,11,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--heading);font-size:1.2rem;font-weight:700;color:var(--text);text-decoration:none;letter-spacing:-0.02em}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-size:0.75rem;font-weight:400;letter-spacing:0.08em;text-decoration:none;color:var(--muted);text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent-light)}
+.nav-cta{display:inline-flex;align-items:center;gap:6px;padding:0.6rem 1.3rem;border-radius:100px;background:var(--accent);color:#fff;font-size:0.78rem;font-weight:500;text-decoration:none;transition:opacity 0.2s,transform 0.2s;font-family:var(--body);box-shadow:0 4px 18px rgba(196,98,45,0.35)}
+.nav-cta:hover{opacity:0.88;transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero-outer{position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4rem;padding:8rem 3rem 4rem}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
+.hero-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero-title{font-family:var(--heading);font-size:clamp(2.2rem,4.5vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-0.03em;margin-bottom:2rem}
+.hero-title .outline{color:transparent;-webkit-text-stroke:1.5px rgba(247,242,236,0.2)}
+.hero-title .hot{color:var(--accent-light)}
+
+.hero-desc{font-size:0.97rem;color:var(--muted);line-height:1.85;max-width:430px;margin-bottom:2.5rem}
+.hero-ctas{display:flex;gap:0.75rem;flex-wrap:wrap}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:0.82rem 1.65rem;border-radius:100px;font-family:var(--body);font-size:0.875rem;font-weight:500;text-decoration:none;cursor:pointer;border:none;transition:transform 0.22s,opacity 0.22s,box-shadow 0.22s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 20px rgba(196,98,45,0.38)}
+.btn-primary:hover{box-shadow:0 8px 28px rgba(196,98,45,0.5)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--border-hover);color:var(--accent-light)}
+
+.hero-stats{display:flex;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.stat-num{font-family:var(--heading);font-size:2.2rem;font-weight:700;color:var(--text);line-height:1;letter-spacing:-0.03em}
+.stat-accent{color:var(--accent-light)}
+.stat-label{font-size:0.67rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:3px}
+
+/* ── PHOTO CARD ── */
+.hero-photo-col{display:flex;flex-direction:column;align-items:center;gap:1rem;flex-shrink:0}
+.photo-frame{
+  width:260px;height:320px;border-radius:24px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  overflow:hidden;position:relative;
+  box-shadow:0 24px 60px rgba(0,0,0,0.5),0 0 0 1px var(--border);
+}
+.photo-frame::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(196,98,45,0.08) 0%,transparent 60%);z-index:1;pointer-events:none}
+/* placeholder avatar when no image uploaded */
+.photo-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.75rem;background:var(--surface2);
+}
+.photo-avatar-ring{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent-light) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--heading);font-size:2.2rem;font-weight:700;color:#fff;
+  letter-spacing:-0.02em;
+  box-shadow:0 0 0 4px rgba(196,98,45,0.2),0 8px 24px rgba(196,98,45,0.3);
+}
+.photo-name-tag{font-family:var(--heading);font-size:0.85rem;font-weight:600;color:var(--text);letter-spacing:-0.01em}
+.photo-sub{font-size:0.7rem;color:var(--muted)}
+/* actual img if user adds one */
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;position:relative;z-index:0}
+
+.photo-badge{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:100px;padding:0.5rem 1rem;
+  display:flex;align-items:center;gap:7px;
+  font-size:0.72rem;font-weight:500;color:var(--text);
+}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:blink 2s infinite}
+
+/* upload hint */
+.upload-hint{
+  font-size:0.68rem;color:var(--muted);text-align:center;
+  border:1px dashed rgba(196,98,45,0.25);border-radius:10px;
+  padding:0.5rem 0.85rem;line-height:1.5;max-width:200px;
+}
+.upload-hint span{color:var(--accent-light)}
+
+/* ── MARQUEE ── */
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:0.85rem 0;background:var(--surface);position:relative;z-index:1}
+.marquee-track{display:flex;animation:scroll 30s linear infinite;white-space:nowrap}
+.marquee-item{font-family:var(--heading);font-size:0.7rem;font-weight:600;letter-spacing:0.13em;text-transform:uppercase;color:var(--muted);padding:0 2rem;display:inline-flex;align-items:center;gap:0.75rem}
+.marquee-item::after{content:'✦';color:var(--accent);font-size:0.5rem}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SHARED SECTION WRAPPER ── */
+.sec{padding:5rem 3rem;max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.divider{border:none;border-top:1px solid var(--border);position:relative;z-index:1}
+.sec-eye{font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.7rem}
+.sec-title{font-family:var(--heading);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:700;letter-spacing:-0.03em;margin-bottom:2.75rem}
+
+/* ── BENTO ── */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:0.85rem}
+.bc{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.65rem;transition:border-color 0.3s,background 0.3s;position:relative;overflow:hidden}
+.bc:hover{border-color:var(--border-hover);background:var(--surface2)}
+.bc.c2{grid-column:span 2}.bc.c3{grid-column:span 3}.bc.c4{grid-column:span 4}.bc.c6{grid-column:span 6}
+.bc-icon{font-size:1.5rem;margin-bottom:0.9rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(196,98,45,0.1);border-radius:11px}
+.bc h3{font-family:var(--heading);font-size:0.92rem;font-weight:600;letter-spacing:-0.01em;margin-bottom:0.35rem}
+.bc p{font-size:0.78rem;color:var(--muted);line-height:1.65}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:0.8rem}
+.tag{font-size:0.64rem;font-weight:500;padding:3px 9px;border-radius:100px;background:rgba(196,98,45,0.08);color:var(--accent-light);border:1px solid rgba(196,98,45,0.18)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:0.8rem}
+.tool{font-size:0.65rem;font-weight:500;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text)}
+
+/* avail */
+.avail{display:flex;flex-direction:column;justify-content:space-between;min-height:160px}
+.avail-pill{display:inline-flex;align-items:center;gap:7px;font-size:0.7rem;font-weight:500;color:var(--green);background:rgba(126,200,138,0.1);border:1px solid rgba(126,200,138,0.22);padding:5px 13px;border-radius:100px;align-self:flex-start}
+.avail-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+
+/* hot accent */
+.bc.hot{background:linear-gradient(135deg,#1f120a 0%,#2a1508 100%) !important;border-color:rgba(196,98,45,0.35) !important}
+.bc.hot::before{content:'';position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:radial-gradient(circle,rgba(196,98,45,0.2) 0%,transparent 70%);pointer-events:none}
+.bc.hot h3{color:var(--accent-light)}
+.bc.hot p{color:var(--muted)}
+
+/* ── EXPERIENCE ── */
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;margin-top:2.75rem}
+.exp-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.85rem;transition:border-color 0.3s;position:relative;overflow:hidden}
+.exp-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),transparent);opacity:0;transition:opacity 0.3s}
+.exp-card:hover{border-color:var(--border-hover)}
+.exp-card:hover::after{opacity:1}
+.exp-period{font-size:0.66rem;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem}
+.exp-role{font-family:var(--heading);font-size:1.05rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:0.2rem}
+.exp-co{font-size:0.76rem;color:var(--muted);margin-bottom:1rem}
+.exp-li{list-style:none}
+.exp-li li{font-size:0.76rem;color:var(--muted);padding:0.22rem 0 0.22rem 0.95rem;position:relative;line-height:1.6}
+.exp-li li::before{content:'';position:absolute;left:0;top:0.65rem;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0.85rem;margin-top:2.75rem}
+.pj{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform 0.35s cubic-bezier(0.16,1,0.3,1),border-color 0.3s}
+.pj:hover{transform:translateY(-6px);border-color:var(--border-hover)}
+.pj-thumb{height:205px;overflow:hidden;position:relative;background:#0c0a08;flex-shrink:0}
+.pj-thumb iframe{width:200%;height:200%;transform:scale(0.5);transform-origin:top left;pointer-events:none;border:none}
+.pj-thumb-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(15,13,11,0.65) 100%)}
+.pj-plat{position:absolute;top:11px;left:11px;font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;background:rgba(15,13,11,0.82);color:var(--text);padding:3px 9px;border-radius:100px;backdrop-filter:blur(8px);border:1px solid var(--border)}
+.pj-badge{position:absolute;top:11px;right:11px;font-size:0.6rem;font-weight:600;background:var(--accent);color:#fff;padding:3px 9px;border-radius:100px}
+.pj-body{padding:1.3rem;flex:1;display:flex;flex-direction:column;gap:0.35rem}
+.pj-body h3{font-family:var(--heading);font-size:0.92rem;font-weight:600;letter-spacing:-0.02em}
+.pj-body p{font-size:0.76rem;color:var(--muted);line-height:1.65;flex:1}
+.pj-foot{display:flex;align-items:center;justify-content:space-between;padding:0.85rem 1.3rem;border-top:1px solid var(--border)}
+.pj-link{font-size:0.73rem;font-weight:500;color:var(--accent-light);text-decoration:none;display:inline-flex;align-items:center;gap:4px;transition:gap 0.2s}
+.pj-link:hover{gap:7px}
+.pj-link svg{width:11px;height:11px}
+.pj-tags{display:flex;gap:4px}
+.pj-tag{font-size:0.6rem;font-weight:500;padding:2px 7px;border-radius:100px;background:rgba(196,98,45,0.07);border:1px solid rgba(196,98,45,0.18);color:var(--muted)}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.ct-title{font-family:var(--heading);font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:-0.04em;line-height:0.93}
+.ct-title span{color:transparent;-webkit-text-stroke:1.5px rgba(196,98,45,0.3)}
+.ct-sub{font-size:0.9rem;color:var(--muted);line-height:1.8;margin-top:1.5rem}
+.ct-links{display:flex;flex-direction:column;gap:0.65rem}
+.ct-link{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.3rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);transition:border-color 0.25s,background 0.25s;font-size:0.875rem;font-weight:500}
+.ct-link:hover{border-color:var(--border-hover);background:var(--surface2)}
+.ct-left{display:flex;align-items:center;gap:11px}
+.ct-icon{width:36px;height:36px;border-radius:10px;background:rgba(196,98,45,0.1);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+.ct-sublabel{font-size:0.68rem;color:var(--muted);margin-top:1px}
+.ct-arr{color:var(--muted);font-size:0.78rem;transition:transform 0.2s}
+.ct-link:hover .ct-arr{transform:translateX(4px)}
+
+/* footer */
+footer{border-top:1px solid var(--border);padding:1.4rem 3rem;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:0.73rem;position:relative;z-index:1}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--accent-light)}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* responsive */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:7rem 1.5rem 3rem;gap:2rem}
+  .hero-photo-col{order:-1;align-items:flex-start;flex-direction:row;gap:1rem;flex-wrap:wrap}
+  .photo-frame{width:120px;height:150px;border-radius:16px}
+  .photo-avatar-ring{width:50px;height:50px;font-size:1.1rem}
+  .photo-name-tag{font-size:0.75rem}
+  .upload-hint{display:none}
+  .sec{padding:4rem 1.5rem}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bc.c2,.bc.c3,.bc.c4,.bc.c6{grid-column:span 2}
+  .exp-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  footer{padding:1.2rem 1.5rem;flex-direction:column;gap:0.4rem;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Neha<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:neha.joshi9299@gmail.com" class="nav-cta">Hire Me →</a>
+</nav>
+
+<!-- HERO -->
+<div style="position:relative;z-index:1">
+<div class="hero-outer">
+<div class="hero">
+
+  <!-- LEFT CONTENT -->
+  <div>
+    <div class="hero-eyebrow"><span class="hero-dot"></span> Open to new roles </div>
+    <h1 class="hero-title">
+      WordPress<br>
+      &amp; <span class="hot">Shopify</span><br>
+      <span class="outline">Developer.</span>
+    </h1>
+    <p class="hero-desc">Web Developer with 2+ years of experience delivering 12+ projects across WordPress, Shopify & custom PHP. Focused on performance, clean code, and scalable solutions that meet client goals.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-primary">View My Work</a>
+      <a href="mailto:neha.joshi9299@gmail.com" class="btn btn-ghost">Say Hello ↗</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12<span class="stat-accent">+</span></div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">20<span class="stat-accent">%</span></div>
+        <div class="stat-label">Avg Speed Boost</div>
+      </div>
+      <div>
+        <div class="stat-num">2<span class="stat-accent">+</span></div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- RIGHT — PHOTO AREA -->
+  <div class="hero-photo-col">
+    <div class="photo-frame">
+      <!--
+        HOW TO ADD YOUR PHOTO:
+        Replace the .photo-placeholder div below with:
+        <img src="your-photo.jpg" alt="Neha Joshi">
+        Make sure your-photo.jpg is in the same folder as index.html
+      -->
+      <div class="photo-placeholder">
+        <div class="photo-avatar-ring">NJ</div>
+        <div class="photo-name-tag">Neha Joshi</div>
+        <div class="photo-sub">Web Developer</div>
+      </div>
+    </div>
+    <div class="photo-badge">
+      <span class="badge-dot"></span> Available for hire
+    </div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">WordPress Development</span>
+    <span class="marquee-item">Shopify Themes</span>
+    <span class="marquee-item">PHP &amp; MySQL</span>
+    <span class="marquee-item">WooCommerce</span>
+    <span class="marquee-item">Elementor Pro</span>
+    <span class="marquee-item">REST API</span>
+    <span class="marquee-item">React JS</span>
+    <span class="marquee-item">Performance Optimization</span>
+    <span class="marquee-item">Responsive Design</span>
+    <span class="marquee-item">On-page SEO</span>
+    <span class="marquee-item">WordPress Development</span>
+    <span class="marquee-item">Shopify Themes</span>
+    <span class="marquee-item">PHP &amp; MySQL</span>
+    <span class="marquee-item">WooCommerce</span>
+    <span class="marquee-item">Elementor Pro</span>
+    <span class="marquee-item">REST API</span>
+    <span class="marquee-item">React JS</span>
+    <span class="marquee-item">Performance Optimization</span>
+    <span class="marquee-item">Responsive Design</span>
+    <span class="marquee-item">On-page SEO</span>
+  </div>
+</div>
+
+<!-- SKILLS BENTO -->
+<hr class="divider">
+<div class="sec" id="about">
+  <p class="sec-eye rv">What I bring</p>
+  <h2 class="sec-title rv">Skills &amp; Expertise</h2>
+  <div class="bento">
+
+    <div class="bc c3 rv">
+      <div class="bc-icon">⚡</div>
+      <h3>WordPress Development</h3>
+      <p>Custom themes from scratch, Elementor &amp; WP Bakery layouts, ACF fields, WooCommerce stores, and deep plugin integrations.</p>
+      <div class="tags">
+        <span class="tag">Elementor</span>
+        <span class="tag">ACF</span>
+        <span class="tag">WooCommerce</span>
+        <span class="tag">WP Bakery</span>
+        <span class="tag">PHP</span>
+      </div>
+    </div>
+
+    <div class="bc c3 avail rv">
+      <div>
+        <div class="avail-pill"><span class="avail-dot"></span> Available for new work</div>
+        <h3 style="margin-top:1rem;font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;letter-spacing:-0.03em;line-height:1.2;color:var(--text)">Open to new opportunities — let's connect.</h3>
+      </div>
+      <a href="mailto:neha.joshi9299@gmail.com" class="btn btn-primary" style="align-self:flex-start;margin-top:1rem;font-size:0.78rem">Get in touch →</a>
+    </div>
+
+    <div class="bc c2 rv">
+      <div class="bc-icon">🛍️</div>
+      <h3>Shopify</h3>
+      <p>Theme customization, store setup, product management, and full end-to-end Shopify delivery.</p>
+    </div>
+
+    <div class="bc c2 rv">
+      <div class="bc-icon">🎨</div>
+      <h3>Frontend Dev</h3>
+      <p>HTML5, CSS3, JS, jQuery &amp; React — 50+ responsive pages tested across all screens.</p>
+    </div>
+
+    <div class="bc c2 rv">
+      <div class="bc-icon">🚀</div>
+      <h3>Speed &amp; SEO</h3>
+      <p>Boosted site speed 20% across 10+ websites via plugin optimization &amp; theme refinements.</p>
+    </div>
+
+    <div class="bc c4 rv">
+      <div class="bc-icon">🔧</div>
+      <h3>Backend &amp; Tools</h3>
+      <p>PHP, MySQL, MongoDB, Node.js basics, REST API development — plus everything that keeps a project running smoothly.</p>
+      <div class="tools">
+        <span class="tool">Git / GitHub</span>
+        <span class="tool">Trello</span>
+        <span class="tool">Monday.com</span>
+        <span class="tool">Photoshop</span>
+        <span class="tool">MySQL</span>
+        <span class="tool">REST API</span>
+        <span class="tool">MongoDB</span>
+      </div>
+    </div>
+
+    <div class="bc c2 hot rv">
+      <div class="bc-icon" style="background:rgba(196,98,45,0.2)">🎓</div>
+      <h3>MCA Graduate</h3>
+      <p style="color:var(--muted)">Master of Computer Applications — IGNOU 2024. Strong CS foundation behind every project.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<hr class="divider">
+<div class="sec" id="experience">
+  <p class="sec-eye rv">Career path</p>
+  <h2 class="sec-title rv">Work Experience</h2>
+  <div class="exp-grid">
+
+    <div class="exp-card rv">
+      <div class="exp-period">May 2025 – Present</div>
+      <div class="exp-role">Web Developer &amp; Operations Coordinator</div>
+      <div class="exp-co">Jeevni Care Pvt. Ltd. · Gurugram, India</div>
+      <ul class="exp-li">
+        <li>Customized WordPress theme with Elementor — cut revision cycles by 25%</li>
+        <li>Oversaw 3 live websites: 15+ pages, 5+ key content sections daily</li>
+        <li>Led full design direction &amp; content architecture for jeevni.com</li>
+        <li>Managed payroll processing for 150+ employees with 100% accuracy</li>
+        <li>Created &amp; maintained 10+ business documents and agreements with zero errors</li>
+      </ul>
+    </div>
+
+    <div class="exp-card rv">
+      <div class="exp-period">Jan 2024 – May 2025</div>
+      <div class="exp-role">Web Developer</div>
+      <div class="exp-co">WebMintra Technologies · Noida, India</div>
+      <ul class="exp-li">
+        <li>Delivered 10+ end-to-end WordPress projects — 100% spec accuracy</li>
+        <li>Built 50+ responsive pages — mobile &amp; desktop tested</li>
+        <li>Boosted site speed 20% across 10+ websites</li>
+        <li>Shipped all projects on time with a 4-member team</li>
+      </ul>
+    </div>
+
+    <div class="exp-card rv">
+      <div class="exp-period">Jun 2023 – Jan 2024</div>
+      <div class="exp-role">Web Developer &amp; Support Executive</div>
+      <div class="exp-co">Sun India Aspire · Faridabad, India</div>
+      <ul class="exp-li">
+        <li>Built &amp; maintained 6+ website sections with smooth UI</li>
+        <li>Resolved 15+ weekly user queries — same day response</li>
+        <li>Managed 20+ monthly support tickets under 24-hour SLA</li>
+      </ul>
+    </div>
+
+    <div class="exp-card rv">
+      <div class="exp-period">Nov 2022 – Mar 2023</div>
+      <div class="exp-role">Web Developer Trainee</div>
+      <div class="exp-co">NullClass · New Delhi, India</div>
+      <ul class="exp-li">
+        <li>Built full-stack Q&amp;A platform — ReactJS + Node.js, 5+ features</li>
+        <li>Developed 8+ REST API endpoints; shipped in 4 months</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<hr class="divider">
+<div class="sec" id="work">
+  <p class="sec-eye rv">Selected work</p>
+  <h2 class="sec-title rv">Websites I've Worked On</h2>
+  <div class="proj-grid">
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://jeevni.com/" title="jeevni.com" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WordPress</span>
+        <span class="pj-badge">Design Lead</span>
+      </div>
+      <div class="pj-body">
+        <h3>Jeevni Care</h3>
+        <p>Healthcare platform where I led full design direction, planned content architecture &amp; built the complete site on WordPress + Elementor.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://jeevni.com/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">Elementor</span><span class="pj-tag">PHP</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://okbremodeling.com/" title="okbremodeling.com" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WordPress</span>
+      </div>
+      <div class="pj-body">
+        <h3>OKB Remodeling</h3>
+        <p>Professional remodeling company site — custom theme with fully responsive layout across all devices.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://okbremodeling.com/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">CSS3</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://mastergosen.com/" title="mastergosen.com" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WordPress</span>
+      </div>
+      <div class="pj-body">
+        <h3>Master Gosen</h3>
+        <p>Brand website — custom WordPress theme, plugin integrations &amp; targeted performance optimization.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://mastergosen.com/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">PHP</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://www.richherbal.com/" title="richherbal.com" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WooCommerce</span>
+      </div>
+      <div class="pj-body">
+        <h3>Rich Herbal</h3>
+        <p>Herbal e-commerce — WooCommerce setup, product management, cart &amp; responsive frontend.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://www.richherbal.com/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WooCommerce</span><span class="pj-tag">PHP</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://www.embarkdrivingschool.au/" title="embarkdrivingschool.au" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WordPress</span>
+      </div>
+      <div class="pj-body">
+        <h3>Embark Driving School</h3>
+        <p>Australian driving school — custom theme, booking UX &amp; performance-optimized across all devices.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://www.embarkdrivingschool.au/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">Booking</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://peopleofcolor1.com/" title="peopleofcolor1.com" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WordPress</span>
+      </div>
+      <div class="pj-body">
+        <h3>People Of Color</h3>
+        <p>Community platform — custom WordPress theme, structured content &amp; full responsive implementation.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://peopleofcolor1.com/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">CSS3</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://www.hotelsunshineheritage.in/" title="hotelsunshineheritage.in" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WordPress</span>
+      </div>
+      <div class="pj-body">
+        <h3>Hotel Sunshine Heritage</h3>
+        <p>Hotel website — room showcase, booking section &amp; polished responsive design throughout.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://www.hotelsunshineheritage.in/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">PHP</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://incominggreece.com/" title="incominggreece.com" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WordPress</span>
+      </div>
+      <div class="pj-body">
+        <h3>Incoming Greece</h3>
+        <p>Travel &amp; tourism platform — custom WordPress build with on-page SEO &amp; responsive design.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://incominggreece.com/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">SEO</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://sripujastoreusa.com/" title="sripujastoreusa.com" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WooCommerce</span>
+      </div>
+      <div class="pj-body">
+        <h3>Sri Puja Store USA</h3>
+        <p>Religious goods e-commerce for US market — WooCommerce setup, product catalog &amp; checkout flow.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://sripujastoreusa.com/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WooCommerce</span><span class="pj-tag">PHP</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+      <div class="pj-thumb">
+        <iframe src="https://setudesignstudio.com/" title="setudesignstudio.com" loading="lazy"></iframe>
+        <div class="pj-thumb-ov"></div>
+        <span class="pj-plat">WordPress</span>
+      </div>
+      <div class="pj-body">
+        <h3>Setu Design Studio</h3>
+        <p>Design studio portfolio — custom WordPress theme showcasing services &amp; creative project work.</p>
+      </div>
+      <div class="pj-foot">
+        <a href="https://setudesignstudio.com/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+        <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">CSS3</span></div>
+      </div>
+    </div>
+
+    <div class="pj rv">
+  <div class="pj-thumb">
+    <iframe src="https://herbovedacare.in/" title="herbovedacare.in" loading="lazy"></iframe>
+    <div class="pj-thumb-ov"></div>
+    <span class="pj-plat">WooCommerce</span>
+  </div>
+  <div class="pj-body">
+    <h3>Herboveda Healthcare</h3>
+    <p>Healthcare &amp; skincare e-commerce website for Indian market — WooCommerce setup, product showcase, responsive frontend &amp; optimized shopping experience.</p>
+  </div>
+  <div class="pj-foot">
+    <a href="https://herbovedacare.in/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+    <div class="pj-tags"><span class="pj-tag">WooCommerce</span><span class="pj-tag">PHP</span></div>
+  </div>
+</div>
+  <div class="pj rv">
+  <div class="pj-thumb">
+    <iframe src="https://dev.webmintra.com/trace360/" title="trace360" loading="lazy"></iframe>
+    <div class="pj-thumb-ov"></div>
+    <span class="pj-plat">WordPress</span>
+  </div>
+  <div class="pj-body">
+    <h3>Trace360</h3>
+    <p>Business website developed with WordPress featuring responsive layouts, modern UI sections, and optimized performance across devices.</p>
+  </div>
+  <div class="pj-foot">
+    <a href="https://dev.webmintra.com/trace360/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+    <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">PHP</span></div>
+  </div>
+</div>
+
+  <div class="pj rv">
+  <div class="pj-thumb">
+    <iframe src="https://dev.cliocode.com/development/msremodeling/" title="msremodeling" loading="lazy"></iframe>
+    <div class="pj-thumb-ov"></div>
+    <span class="pj-plat">WordPress</span>
+  </div>
+  <div class="pj-body">
+    <h3>MS Remodeling</h3>
+    <p>Modern remodeling company website with responsive design, service showcase sections, and conversion-focused user experience.</p>
+  </div>
+  <div class="pj-foot">
+    <a href="https://dev.cliocode.com/development/msremodeling/" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+    <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">Responsive</span></div>
+  </div>
+</div>
+  <div class="pj rv">
+  <div class="pj-thumb">
+    <iframe src="https://oldrose.in/" title="oldrose.in" loading="lazy"></iframe>
+    <div class="pj-thumb-ov"></div>
+    <span class="pj-plat">WordPress</span>
+  </div>
+  <div class="pj-body">
+    <h3>Old Rose</h3>
+    <p>Modern business website developed with WordPress featuring elegant UI sections, responsive layouts, and performance-optimized design.</p>
+  </div>
+  <div class="pj-foot">
+    <a href="https://oldrose.in/4" target="_blank" class="pj-link">Visit live site <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg></a>
+    <div class="pj-tags"><span class="pj-tag">WordPress</span><span class="pj-tag">Responsive</span></div>
+  </div>
+</div>
+  </div>
+
+  <!-- PERSONAL PROJECTS -->
+  <p class="sec-eye rv" style="margin-top:3.5rem">Personal builds</p>
+  <h3 class="rv" style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-0.03em;margin-bottom:1.5rem;color:var(--text)">Code Projects</h3>
+  <div class="exp-grid">
+
+    <div class="exp-card rv">
+      <div class="exp-period">Aug 2024 – Oct 2024</div>
+      <div class="exp-role">Student Management System</div>
+      <div class="exp-co">PHP · MySQL · HTML/CSS/JS</div>
+      <ul class="exp-li">
+        <li>Web-based system managing 500+ student records, attendance logs &amp; exam workflows — eliminated paperwork entirely</li>
+        <li>4 core modules: dashboard, attendance tracker, exam manager &amp; auto report generator</li>
+        <li>Structured 10+ table MySQL database with role-based access control for secure multi-user usage</li>
+      </ul>
+    </div>
+
+    <div class="exp-card rv">
+      <div class="exp-period">Jun 2022 – Aug 2022</div>
+      <div class="exp-role">Library Management System</div>
+      <div class="exp-co">Java · JDBC · MySQL</div>
+      <ul class="exp-li">
+        <li>Desktop app managing 300+ books &amp; borrowing records for 100+ students — replaced manual register tracking</li>
+        <li>6-table schema handling books, users, categories &amp; transaction logs</li>
+        <li>Cut overdue return errors by 40% via automated date-based issue &amp; return tracking</li>
+      </ul>
+    </div>
+
+    <div class="exp-card rv">
+      <div class="exp-period">Feb 2022 – May 2022</div>
+      <div class="exp-role">Food Ordering System</div>
+      <div class="exp-co">HTML · CSS · JS · jQuery · PHP · MySQL</div>
+      <ul class="exp-li">
+        <li>Responsive food ordering web app supporting 3 categories &amp; 30+ menu items with full cart &amp; checkout flow</li>
+        <li>5-table MySQL database managing products, users, cart &amp; orders end-to-end</li>
+        <li>Handled both frontend interactions (jQuery) and backend order processing (PHP)</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- CONTACT -->
+<hr class="divider">
+<div class="sec" id="contact">
+  <div class="contact-grid">
+    <div class="rv">
+      <h2 class="ct-title">Let's <span>connect.</span></h2>
+      <p class="ct-sub">Open to full-time Web Developer roles &amp; freelance projects. Based in Gurugram — available for remote work anywhere.</p>
+    </div>
+    <div class="ct-links rv">
+      <a href="mailto:neha.joshi9299@gmail.com" class="ct-link">
+        <div class="ct-left">
+          <div class="ct-icon">📧</div>
+          <div><div>Email me</div><div class="ct-sublabel">neha.joshi9299@gmail.com</div></div>
+        </div>
+        <span class="ct-arr">→</span>
+      </a>
+      <a href="tel:+919582113954" class="ct-link">
+        <div class="ct-left">
+          <div class="ct-icon">📱</div>
+          <div><div>Call me</div><div class="ct-sublabel">+91 95821 13954</div></div>
+        </div>
+        <span class="ct-arr">→</span>
+      </a>
+      <a href="http://linkedin.com/in/neha-joshi09299" target="_blank" class="ct-link">
+        <div class="ct-left">
+          <div class="ct-icon">💼</div>
+          <div><div>LinkedIn</div><div class="ct-sublabel">Connect professionally</div></div>
+        </div>
+        <span class="ct-arr">→</span>
+      </a>
+      <a href="https://github.com/nehajoshi9299-web" target="_blank" class="ct-link">
+        <div class="ct-left">
+          <div class="ct-icon">🐙</div>
+          <div><div>GitHub</div><div class="ct-sublabel">See my code</div></div>
+        </div>
+        <span class="ct-arr">→</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Neha Joshi</span>
+  <span>WordPress &amp; Shopify Developer · Gurugram, India</span>
+  <span>Built with HTML · CSS · JS</span>
+</footer>
+
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 65);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
